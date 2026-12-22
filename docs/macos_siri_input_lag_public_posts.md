@@ -1,7 +1,8 @@
 # Drafts: public posts about the macOS Siri input lag
 
-Document version: v1.1 (2026-12-22)
+Document version: v1.2 (2026-12-22)
 
+- v1.2: filled in the Feedback Assistant number FB26085264.
 - v1.1: filled in the macOS version and Mac model.
 - v1: first version.
 
@@ -9,7 +10,7 @@ Drafts for three public venues, so the problem can be found by others and so App
 
 ## Before posting
 
-- Replace `FBxxxxxxxx` with the Feedback Assistant number. The macOS version (26.7.3, 25G342) and Mac model (Mac13,2) are already filled in.
+- The Feedback Assistant number (FB26085264), macOS version (26.7.3, 25G342) and Mac model (Mac13,2) are filled in.
 - Post the Apple Developer Forums version first, then link to it from the other two.
 - Leave terminal prompt lines out of any pasted output: they show the username and hostname.
 - The links below point at the working branch `claude/clever-lamport-3pqx63` of the public fork. If that branch is merged into the fork's default branch or deleted, update the links (or use commit permalinks) so they keep working.
@@ -23,12 +24,12 @@ Links used in the drafts:
 
 Suggested tags: Siri, macOS.
 
-**Title:** Siri event taps add seconds of input latency; pointer lags while a modifier key is held (FBxxxxxxxx)
+**Title:** Siri event taps add seconds of input latency; pointer lags while a modifier key is held (FB26085264)
 
 **Body:**
 
 ```markdown
-Filed as FBxxxxxxxx. Posting here so others who hit this can find it and file duplicates referencing that number.
+Filed as FB26085264. Posting here so others who hit this can find it and file duplicates referencing that number.
 
 **Symptom**
 With Siri enabled, moving the pointer while holding a modifier key (Shift, Control, Option or Command) makes it slow down drastically and stop tracking. The lag continues for up to about 5 seconds after the key is released, as if mouse events were queued and draining. It affects the desktop and every app; I first noticed it in a remote desktop client.
@@ -70,7 +71,7 @@ For the Moonlight wiki ([moonlight-stream/moonlight-docs](https://github.com/moo
 * If the mouse slows down or stops tracking while you hold Shift, Control, Option or Command, and keeps lagging for a few seconds after you let go, the cause is usually Siri on the Mac client, not Moonlight. Siri's keyboard monitoring can fall seconds behind and delay all mouse input on the Mac, including the input Moonlight sends to the host.
 * Check: move the mouse quickly while holding Shift on the Mac desktop with no stream running. If it lags there too, the problem is on the Mac.
 * Fix: turn Siri off in System Settings > Apple Intelligence & Siri. Siri's keyboard shortcut cannot be turned off on its own.
-* Reported to Apple as FBxxxxxxxx. Details and a script to check for slow input hooks: https://github.com/shaunchokshi/Sunshine/blob/claude/clever-lamport-3pqx63/docs/macos_siri_input_lag.md
+* Reported to Apple as FB26085264. Details and a script to check for slow input hooks: https://github.com/shaunchokshi/Sunshine/blob/claude/clever-lamport-3pqx63/docs/macos_siri_input_lag.md
 ```
 
 ## 3. Apple Support Community
@@ -94,7 +95,7 @@ Things that did not help:
 - Changing Siri's keyboard shortcut. There is no option to turn the shortcut off, and leaving it set to "Customize..." with nothing entered silently goes back to the old shortcut.
 - Restarting Siri. The lag came back within seconds.
 
-I've reported this to Apple (FBxxxxxxxx). If you have the same problem, please send feedback too (Feedback Assistant, or apple.com/feedback), since Apple gives more weight to issues many people report.
+I've reported this to Apple (FB26085264). If you have the same problem, please send feedback too (Feedback Assistant, or apple.com/feedback), since Apple gives more weight to issues many people report.
 
 Technical details and measurements, for anyone interested: https://github.com/shaunchokshi/Sunshine/blob/claude/clever-lamport-3pqx63/docs/macos_siri_input_lag.md
 ```

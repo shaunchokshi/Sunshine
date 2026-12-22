@@ -1,14 +1,15 @@
 # macOS client: mouse lag while holding a modifier key (Siri)
 
-Document version: v1.2 (2026-12-22)
+Document version: v1.3 (2026-12-22)
 
+- v1.3: recorded the Feedback Assistant number FB26085264.
 - v1.2: filled in the macOS version and Mac model.
 - v1.1: added notes on every process in the event tap list, confirmed script v1.1 works, linked the drafts for public posts.
 - v1: first version.
 
 ## Status
 
-Root cause found and worked around on 2026-12-22. Not a Moonlight or Sunshine problem. Being reported to Apple through Feedback Assistant (FB number to be added here). Drafts for public posts are in [macos_siri_input_lag_public_posts.md](macos_siri_input_lag_public_posts.md).
+Root cause found and worked around on 2026-12-22. Not a Moonlight or Sunshine problem. Reported to Apple through Feedback Assistant on 2026-12-22 as **FB26085264**. Drafts for public posts are in [macos_siri_input_lag_public_posts.md](macos_siri_input_lag_public_posts.md).
 
 ## Environment
 
@@ -105,7 +106,7 @@ sysctl -n hw.model
 
 4. Let Feedback Assistant collect the system diagnostics it asks for. Ideally reproduce the lag (Siri on, hold a modifier, move the mouse) just before submitting, so the diagnostics cover it.
 5. Attach the script and its output.
-6. Record the FB number here once submitted.
+6. Record the FB number here once submitted. Done: **FB26085264** (2026-12-22).
 
 Optional, for visibility: after filing, post a short summary with the FB number on the Apple Developer Forums.
 
