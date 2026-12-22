@@ -1,12 +1,15 @@
 # Drafts: public posts about the macOS Siri input lag
 
-Document version: v1 (2026-12-22)
+Document version: v1.1 (2026-12-22)
+
+- v1.1: filled in the macOS version and Mac model.
+- v1: first version.
 
 Drafts for three public venues, so the problem can be found by others and so Apple sees more than one report. Background and full measurements: [macos_siri_input_lag.md](macos_siri_input_lag.md).
 
 ## Before posting
 
-- Replace `FBxxxxxxxx` with the Feedback Assistant number, and fill in the macOS version and Mac model (`sw_vers`, `sysctl -n hw.model`).
+- Replace `FBxxxxxxxx` with the Feedback Assistant number. The macOS version (26.7.3, 25G342) and Mac model (Mac13,2) are already filled in.
 - Post the Apple Developer Forums version first, then link to it from the other two.
 - Leave terminal prompt lines out of any pasted output: they show the username and hostname.
 - The links below point at the working branch `claude/clever-lamport-3pqx63` of the public fork. If that branch is merged into the fork's default branch or deleted, update the links (or use commit permalinks) so they keep working.
@@ -55,7 +58,7 @@ Turn Siri off in System Settings > Apple Intelligence & Siri.
 **Reproduce / check your own Mac**
 This small Swift script lists every event tap with its owner and reported latency: https://github.com/shaunchokshi/Sunshine/blob/claude/clever-lamport-3pqx63/scripts/macos/list_event_taps.swift. Run `swift list_event_taps.swift` after holding a modifier and moving the mouse for a few seconds. Full writeup: https://github.com/shaunchokshi/Sunshine/blob/claude/clever-lamport-3pqx63/docs/macos_siri_input_lag.md.
 
-Environment: macOS (version), (Mac model), USB mouse at 1000 Hz.
+Environment: macOS 26.7.3 (25G342), Mac Studio 2022 (Mac13,2, M1 Ultra), USB mouse at 1000 Hz.
 ```
 
 ## 2. Moonlight wiki, Troubleshooting page
@@ -81,7 +84,7 @@ For [discussions.apple.com](https://discussions.apple.com), in the community for
 ```text
 If your mouse pointer slows down or stops following your hand while you hold Shift, Command, Option or Control, and stays laggy for a few seconds after you let go, check whether Siri is turned on.
 
-On my Mac, Siri's background processes watch the keyboard for Siri's shortcut. Over time they fall seconds behind, and macOS holds back mouse movement while it waits for them. Turning Siri off fixed it immediately; turning it back on brought the lag back within seconds.
+On my Mac Studio (macOS 26.7.3), Siri's background processes watch the keyboard for Siri's shortcut. Over time they fall seconds behind, and macOS holds back mouse movement while it waits for them. Turning Siri off fixed it immediately; turning it back on brought the lag back within seconds.
 
 How to fix it:
 1. Open System Settings > Apple Intelligence & Siri.

@@ -1,13 +1,20 @@
 # macOS client: mouse lag while holding a modifier key (Siri)
 
-Document version: v1.1 (2026-12-22)
+Document version: v1.2 (2026-12-22)
 
+- v1.2: filled in the macOS version and Mac model.
 - v1.1: added notes on every process in the event tap list, confirmed script v1.1 works, linked the drafts for public posts.
 - v1: first version.
 
 ## Status
 
 Root cause found and worked around on 2026-12-22. Not a Moonlight or Sunshine problem. Being reported to Apple through Feedback Assistant (FB number to be added here). Drafts for public posts are in [macos_siri_input_lag_public_posts.md](macos_siri_input_lag_public_posts.md).
+
+## Environment
+
+- macOS 26.7.3 (build 25G342)
+- Mac13,2 (Mac Studio 2022, M1 Ultra)
+- Mouse: Razer Naga X (USB, `1532:0096`, 1000 Hz)
 
 ## Symptoms
 
@@ -111,8 +118,8 @@ Summary:
 With Siri enabled, the Siri and SiriNCService processes register active ("modify") Quartz event taps for keyboard events. Their latency, as reported by CGGetEventTapList, grows from milliseconds to several seconds and does not recover. While a modifier key (Shift, Control, Option or Command) is held, mouse movement is delayed behind these taps: the pointer slows drastically, stops tracking, and keeps lagging for up to about 5 seconds after the key is released. Turning Siri off removes both taps and the lag stops immediately.
 
 Environment:
-- macOS version: (fill in from sw_vers)
-- Mac model: (fill in from sysctl -n hw.model)
+- macOS version: 26.7.3 (25G342)
+- Mac model: Mac13,2 (Mac Studio 2022, M1 Ultra)
 - Mouse: Razer Naga X (USB, 1000 Hz); also reproduced on the desktop with fast mouse movement
 - Siri keyboard shortcut: default
 
