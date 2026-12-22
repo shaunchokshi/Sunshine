@@ -1,10 +1,13 @@
 # macOS client: mouse lag while holding a modifier key (Siri)
 
-Document version: v1 (2026-12-22)
+Document version: v1.1 (2026-12-22)
+
+- v1.1: added notes on every process in the event tap list, confirmed script v1.1 works, linked the drafts for public posts.
+- v1: first version.
 
 ## Status
 
-Root cause found and worked around on 2026-12-22. Not a Moonlight or Sunshine problem. Not yet reported to Apple (see [Reporting to Apple](#reporting-to-apple)).
+Root cause found and worked around on 2026-12-22. Not a Moonlight or Sunshine problem. Being reported to Apple through Feedback Assistant (FB number to be added here). Drafts for public posts are in [macos_siri_input_lag_public_posts.md](macos_siri_input_lag_public_posts.md).
 
 ## Symptoms
 
@@ -34,7 +37,7 @@ Siri on macOS installs two event taps (Siri and SiriNCService) that watch keyboa
 
 ## Measurements
 
-Taken on the Mac with [`scripts/macos/list_event_taps.swift`](../scripts/macos/list_event_taps.swift) (v1.0 at the time). Latency is in microseconds as reported by macOS. Times are UTC.
+Taken on the Mac with [`scripts/macos/list_event_taps.swift`](../scripts/macos/list_event_taps.swift) (v1.0 at the time; v1.1, which adds a PID column, was confirmed working at 14:31:08Z). Latency is in microseconds as reported by macOS. Times are UTC.
 
 | Time (2026-12-22) | Siri state | Siri tap latency | SiriNCService tap latency | Observed |
 | --- | --- | --- | --- | --- |
@@ -50,6 +53,22 @@ Notes on the figures:
 
 - The "avg" and "max" latency were equal in every sample, so they look more like an indicator of how far behind a tap is than a true average.
 - Karabiner's tap (Karabiner-Core-Service) always showed as "listen", even while Karabiner was modifying events. That is expected: the Mode column describes how a tap was registered, and Karabiner modifies input at the HID device level (seizing the device and re-posting through its own virtual device), not through a tap. The script cannot see HID-level interception.
+
+## What each process in the event tap list is
+
+Output of script v1.1 with Siri off (2026-12-22T14:31:08Z), with notes. "Enabled: no" means the tap is currently switched off and has no effect on input.
+
+| Owner | Mode | Enabled | Mouse | Keys | What it is and why it appears |
+| --- | --- | --- | --- | --- | --- |
+| Siri, SiriNCService (only when Siri is on) | modify | yes | - | yes | Siri and a Siri helper service. They watch keyboard events, apparently to detect Siri's keyboard shortcut (such as pressing Command twice). Because they are "modify" taps, macOS waits for them before delivering input. These are the cause of the lag. |
+| Karabiner-Core-Service | listen | yes | yes | - | Karabiner-Elements' background service. It only observes mouse events through this tap. Its actual remapping happens at the HID device level, so it shows as "listen" even while it is modifying input. Tested: no lag, even while capturing and modifying all input. |
+| Moonlight | listen | no | - | - | A tap owned by the Moonlight client, most likely created by the SDL library Moonlight uses for input. It was switched off because no stream was running, and it does not watch mouse movement or keys. |
+| nxnode.bin | modify | no | yes | yes | NoMachine (remote desktop) session process. It uses this tap to capture and inject keyboard and mouse input during a NoMachine session, and it is switched off when no session is active. |
+| ViewBridgeAuxiliary (two processes) | listen | yes | - | yes | Apple system helper that draws parts of other apps' windows in a separate process (for example some system panels). It observes keyboard events. There appear to be separate instances for different sessions or host processes, hence two PIDs. |
+| Notification Center | listen | yes | - | - | Apple's Notification Center. It observes other event types, not mouse movement or keys. |
+| universalaccessd (three taps) | listen | two no, one yes | varies | varies | Apple's accessibility service, behind features such as Sticky Keys, Slow Keys, Mouse Keys and Zoom. Each feature has its own tap; the ones for features that are off are switched off. |
+
+The descriptions of Apple's processes are based on their names and what the taps watch, not on Apple documentation.
 
 ## Diagnostic script
 
