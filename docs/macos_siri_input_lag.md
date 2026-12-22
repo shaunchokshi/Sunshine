@@ -1,7 +1,8 @@
 # macOS client: mouse lag while holding a modifier key (Siri)
 
-Document version: v1.4 (2026-12-22)
+Document version: v1.5 (2026-12-22)
 
+- v1.5: recorded the Apple Developer Forums and r/MacOS posts.
 - v1.4: recorded the Moonlight wiki pull request; public drafts now target r/MacOS instead of the closed Apple Support Community.
 - v1.3: recorded the Feedback Assistant number FB26085264.
 - v1.2: filled in the macOS version and Mac model.
@@ -10,7 +11,13 @@ Document version: v1.4 (2026-12-22)
 
 ## Status
 
-Root cause found and worked around on 2026-12-22. Not a Moonlight or Sunshine problem. Reported to Apple through Feedback Assistant on 2026-12-22 as **FB26085264**. Moonlight wiki entry submitted as [moonlight-stream/moonlight-docs#149](https://github.com/moonlight-stream/moonlight-docs/pull/149). Drafts for the Apple Developer Forums and r/MacOS are in [macos_siri_input_lag_public_posts.md](macos_siri_input_lag_public_posts.md).
+Root cause found and worked around on 2026-12-22. Not a Moonlight or Sunshine problem. Reported to Apple through Feedback Assistant on 2026-12-22 as **FB26085264**. Public posts, all 2026-12-22:
+
+- Apple Developer Forums: <https://developer.apple.com/forums/thread/866353>
+- r/MacOS: <https://www.reddit.com/r/MacOS/comments/1yr2b8z/mouse_slows_down_or_lags_while_holding/>
+- Moonlight wiki entry: submitted as [moonlight-stream/moonlight-docs#149](https://github.com/moonlight-stream/moonlight-docs/pull/149)
+
+The text of each is in [macos_siri_input_lag_public_posts.md](macos_siri_input_lag_public_posts.md).
 
 ## Environment
 

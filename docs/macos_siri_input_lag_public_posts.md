@@ -1,24 +1,25 @@
 # Drafts: public posts about the macOS Siri input lag
 
-Document version: v1.4 (2026-12-22)
+Document version: v1.5 (2026-12-22)
 
+- v1.5: all three posts are published; recorded their links.
 - v1.4: replaced the Apple Support Community draft with r/MacOS (Apple Support Community closed permanently on 2026-11-20); recorded the Moonlight wiki pull request and its final text.
 - v1.3: links now point at the fork's default branch (master).
 - v1.2: filled in the Feedback Assistant number FB26085264.
 - v1.1: filled in the macOS version and Mac model.
 - v1: first version.
 
-Drafts for three public venues, so the problem can be found by others and so Apple sees more than one report. Background and full measurements: [macos_siri_input_lag.md](macos_siri_input_lag.md).
+Posts for three public venues, all published on 2026-12-22, so the problem can be found by others and so Apple sees more than one report. Background and full measurements: [macos_siri_input_lag.md](macos_siri_input_lag.md).
 
 ## Where each one stands
 
 | Venue | Status |
 | --- | --- |
-| Apple Developer Forums | Draft below |
+| Apple Developer Forums | Posted: [thread 866353](https://developer.apple.com/forums/thread/866353) |
 | Moonlight wiki | Submitted as [moonlight-stream/moonlight-docs#149](https://github.com/moonlight-stream/moonlight-docs/pull/149) on 2026-12-22 |
-| r/MacOS | Draft below (replaces Apple Support Community, which closed permanently on 2026-11-20) |
+| r/MacOS | Posted: [r/MacOS thread](https://www.reddit.com/r/MacOS/comments/1yr2b8z/mouse_slows_down_or_lags_while_holding/) (replaces Apple Support Community, which closed permanently on 2026-11-20) |
 
-## Before posting
+## Notes used when posting
 
 - The Feedback Assistant number (FB26085264), macOS version (26.7.3, 25G342) and Mac model (Mac13,2) are filled in.
 - Post the Apple Developer Forums version first, then link to it from the r/MacOS post.
@@ -31,6 +32,8 @@ Links used in the drafts:
 - Script: <https://github.com/shaunchokshi/Sunshine/blob/master/scripts/macos/list_event_taps.swift>
 
 ## 1. Apple Developer Forums
+
+Posted on 2026-12-22: <https://developer.apple.com/forums/thread/866353>. The text below is the draft it was posted from.
 
 Suggested tags: Siri, macOS.
 
@@ -88,6 +91,8 @@ Final text as submitted, added to `wiki/Troubleshooting.md` after "Missing mouse
 ```
 
 ## 3. r/MacOS
+
+Posted on 2026-12-22: <https://www.reddit.com/r/MacOS/comments/1yr2b8z/mouse_slows_down_or_lags_while_holding/>. The text below is the draft it was posted from.
 
 Apple Support Community (discussions.apple.com) closed permanently on 2026-11-20, so this draft is for [r/MacOS](https://www.reddit.com/r/MacOS/) instead. Reddit uses markdown, so it can be pasted as-is. If the subreddit requires a flair, pick whichever fits bugs or discussion.
 
